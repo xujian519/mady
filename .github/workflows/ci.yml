@@ -42,19 +42,19 @@ jobs:
         run: echo "version=$(cat .golangci-version)" >> "$GITHUB_OUTPUT"
 
       - name: golangci-lint (root)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci-version.outputs.version }}
           working-directory: .
 
       - name: golangci-lint (tui)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci-version.outputs.version }}
           working-directory: tui
 
       - name: golangci-lint (desktop)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci-version.outputs.version }}
           working-directory: desktop
@@ -66,7 +66,7 @@ jobs:
       # 注：args 不要再写 `run` 子命令——golangci-lint-action 会自动注入，
       # 重复的 run 会被当作包路径解析（stat ./run 报错，2026-08-22 修复）。
       - name: golangci-lint (submodules with root config)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci-version.outputs.version }}
           working-directory: .
