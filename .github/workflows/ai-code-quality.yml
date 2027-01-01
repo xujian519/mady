@@ -58,7 +58,7 @@ jobs:
 
       - name: 运行 Lint（AI 参与时加严）
         if: steps.ai-detect.outputs.ai_involved == 'true'
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: ${{ steps.golangci-version.outputs.version }}
           working-directory: .
